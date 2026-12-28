@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Local manifest CostumofXun — LineageOS 24.0 Tablet Enhanced (xun, SM6225)
+  Mewarisi seluruh Base Bersih dari https://github.com/utrcepu
+  Tambahan Enhanced terisolasi di organisasi https://github.com/CostumofXun
+-->
+<manifest>
+  <remote name="utrcepu"
+          fetch="https://github.com/utrcepu"
+          revision="lineage-24.0" />
+
+  <remote name="costumofxun"
+          fetch="https://github.com/CostumofXun"
+          revision="lineage-24.0" />
+
+  <remote name="xun-hal"
+          fetch="https://github.com/Xiaomi-Redmi-Pad-SE-Resources"
+          revision="lineage-23.2-caf-sm6225" />
+
+  <remote name="gitlab"
+          fetch="https://gitlab.com/" />
+
+  <!-- Base Bersih (utrcepu) — TIDAK dimodifikasi -->
+  <project path="device/xiaomi/xun"
+           name="android_device_xiaomi_xun"
+           remote="utrcepu" />
+  <project path="device/xiaomi/xun-kernel"
+           name="android_device_xiaomi_xun-kernel"
+           remote="utrcepu" />
+  <project path="vendor/xiaomi/xun"
+           name="android_vendor_xiaomi_xun"
+           remote="utrcepu" />
+  <project path="device/xiaomi/sepolicy"
+           name="android_device_xiaomi_sepolicy"
+           remote="utrcepu" />
+
+  <!-- Enhanced Overlay & Extras (CostumofXun) -->
+  <project path="device/xiaomi/xun-extra"
+           name="android_device_xiaomi_xun-extra"
+           remote="costumofxun" />
+
+  <!-- Sidebar / Native Freeform (CostumofXun fork — aktifkan di xun_extra.mk setelah port Tahap 1B) -->
+  <project path="packages/apps/LMOFreeform"
+           name="packages_apps_LMOFreeform"
+           remote="costumofxun" />
+
+  <!-- Official LineageOS 24.0 Xiaomi HAL -->
+  <project path="hardware/xiaomi"
+           name="LineageOS/android_hardware_xiaomi"
+           remote="github"
+           revision="lineage-24.0" />
+
+  <!-- Fork upstream dengan patch xun (branch lineage-24.0-xun) -->
+  <remove-project name="LineageOS/android_hardware_qcom-caf_common" />
+  <project path="hardware/qcom-caf/common"
+           name="android_hardware_qcom-caf_common"
+           groups="qcom"
+           remote="utrcepu"
+           revision="lineage-24.0-xun">
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6225/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm6225/Android.mk" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm6225/audio/Android.mk" />
+  </project>
+
+  <remove-project name="LineageOS/android_vendor_lineage" />
+  <project path="vendor/lineage"
+           name="android_vendor_lineage"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+
+  <remove-project name="LineageOS/android_vendor_qcom_opensource_audio-hal_st-hal-ar"
+                  path="vendor/qcom/opensource/audio-hal/st-hal-ar-legacy" />
+  <project path="vendor/qcom/opensource/audio-hal/st-hal-ar-legacy"
+           name="android_vendor_qcom_opensource_audio-hal_st-hal-ar"
+           groups="qcom,lanai-audio"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+
+  <remove-project name="LineageOS/android_packages_apps_Settings" />
+  <project path="packages/apps/Settings"
+           name="android_packages_apps_Settings"
+           groups="pdk-fs,pdk-cw-tvc,sysui-studio"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+
+  <!-- Saat Tahap 1B menambah patch PinnedLayer / Desktop Mode, alihkan remote ke costumofxun
+       dan revision ke lineage-24.0-xun-enhanced -->
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <project path="frameworks/base"
+           name="android_frameworks_base"
+           groups="pdk-cw-fs,pdk-fs,sysui-studio"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+
+  <!-- SM6225 AudioReach HAL, Display, Media & sepolicy_vndr -->
+  <project path="device/qcom/sepolicy_vndr/sm6225"
+           name="android_device_qcom_sepolicy_vndr"
+           groups="qcom,divar-vendor"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+  <project path="hardware/qcom-caf/sm6225/audio/agm"
+           name="android_vendor_qcom_opensource_agm"
+           groups="qcom,divar-audio"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+  <project path="hardware/qcom-caf/sm6225/audio/graphservices"
+           name="android_vendor_qcom_opensource_audioreach-graphservices"
+           groups="qcom,divar-audio"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+  <project path="hardware/qcom-caf/sm6225/audio/pal"
+           name="android_vendor_qcom_opensource_arpal-lx"
+           groups="qcom,divar-audio"
+           remote="xun-hal" />
+  <project path="hardware/qcom-caf/sm6225/audio/primary-hal"
+           name="android_hardware_qcom_audio-ar"
+           groups="qcom,divar-audio"
+           remote="xun-hal" />
+  <project path="hardware/qcom-caf/sm6225/display"
+           name="hardware_qcom_display"
+           groups="qcom"
+           remote="utrcepu"
+           revision="lineage-24.0-xun" />
+  <project path="hardware/qcom-caf/sm6225/media"
+           name="android_hardware_qcom_media"
+           groups="qcom,divar-vendor"
+           remote="xun-hal" />
+
+  <!-- Opsional: MindTheGapps Android 17 (cinnamonbun)
+  <project path="vendor/gapps"
+           name="MindTheGapps/vendor_gapps"
+           remote="gitlab"
+           revision="cinnamonbun"
+           clone-depth="1" />
+  -->
+</manifest>
