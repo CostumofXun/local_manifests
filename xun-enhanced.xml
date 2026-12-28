@@ -39,9 +39,14 @@
            name="android_device_xiaomi_xun-extra"
            remote="costumofxun" />
 
-  <!-- Sidebar / Native Freeform (CostumofXun fork — aktifkan di xun_extra.mk setelah port Tahap 1B) -->
+  <!-- Sidebar / Native Freeform (CostumofXun fork — aktif di xun_extra.mk) -->
   <project path="packages/apps/LMOFreeform"
            name="packages_apps_LMOFreeform"
+           remote="costumofxun" />
+
+  <!-- Face Unlock / ParanoidSense (CostumofXun fork, berbasis ZeroOne-OS zero-17-q2) -->
+  <project path="packages/apps/ParanoidSense"
+           name="android_packages_apps_ParanoidSense"
            remote="costumofxun" />
 
   <!-- Official LineageOS 24.0 Xiaomi HAL -->
@@ -89,12 +94,13 @@
            remote="utrcepu"
            revision="lineage-24.0-xun" />
 
+  <!-- Enhanced Settings: FaceEnrollFinish exported="true" for ParanoidSense (based on utrcepu lineage-24.0-xun) -->
   <remove-project name="LineageOS/android_packages_apps_Settings" />
   <project path="packages/apps/Settings"
            name="android_packages_apps_Settings"
            groups="pdk-fs,pdk-cw-tvc,sysui-studio"
-           remote="utrcepu"
-           revision="lineage-24.0-xun" />
+           remote="costumofxun"
+           revision="lineage-24.0-xun-enhanced" />
 
   <!-- Enhanced Desktop/Windowing: native always-on-top pin + lightweight edge hang-up (based on utrcepu lineage-24.0-xun) -->
   <remove-project name="LineageOS/android_frameworks_base" />
