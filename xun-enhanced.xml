@@ -96,14 +96,13 @@
            remote="utrcepu"
            revision="lineage-24.0-xun" />
 
-  <!-- Saat Tahap 1B menambah patch PinnedLayer / Desktop Mode, alihkan remote ke costumofxun
-       dan revision ke lineage-24.0-xun-enhanced -->
+  <!-- Enhanced Desktop/Windowing: native always-on-top pin + lightweight edge hang-up (based on utrcepu lineage-24.0-xun) -->
   <remove-project name="LineageOS/android_frameworks_base" />
   <project path="frameworks/base"
            name="android_frameworks_base"
            groups="pdk-cw-fs,pdk-fs,sysui-studio"
-           remote="utrcepu"
-           revision="lineage-24.0-xun" />
+           remote="costumofxun"
+           revision="lineage-24.0-xun-enhanced" />
 
   <!-- SM6225 AudioReach HAL, Display, Media & sepolicy_vndr -->
   <project path="device/qcom/sepolicy_vndr/sm6225"
